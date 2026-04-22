@@ -20,7 +20,7 @@ const Dashboard = () => {
         return;
       }
       try {
-        const res = await axios.get('http://localhost:5000/api/me', {
+        const res = await axios.get(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}/api/me`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setStudent(res.data);
@@ -45,7 +45,7 @@ const Dashboard = () => {
     setMessage('');
     try {
       const token = localStorage.getItem('token');
-      const res = await axios.put('http://localhost:5000/api/update-course', { course: courseForm }, {
+      const res = await axios.put(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}/api/update-course`, { course: courseForm }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setStudent({ ...student, course: res.data.course });
@@ -61,7 +61,7 @@ const Dashboard = () => {
     setError('');
     try {
       const token = localStorage.getItem('token');
-      await axios.put('http://localhost:5000/api/update-password', passForm, {
+      await axios.put(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}/api/update-password`, passForm, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setMessage('Password updated successfully!');

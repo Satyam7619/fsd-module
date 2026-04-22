@@ -27,7 +27,7 @@ const Register = () => {
     setLoading(true);
     
     try {
-      await axios.post('http://localhost:5000/api/register', formData);
+      await axios.post(`${import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'}/api/register`, formData);
       setSuccess('Registration successful! Redirecting to login...');
       setTimeout(() => {
         navigate('/login');
